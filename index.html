@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gorilla Prank</title>
+    <style>
+        body {
+            text-align: center;
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        img {
+            max-width: 90%;
+            height: auto;
+            margin-top: 20px;
+            border: 5px solid white;
+        }
+        .counter {
+            font-size: 1.5em;
+            margin-top: 20px;
+            background-color: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>😂 You got pranked! 😂</h1>
+    <img src="https://i.ibb.co/ZpdtrQPt/images-4.jpg" alt="Gorilla Prank">
+    <div class="counter">Loading counter...</div>
+
+    <script>
+        const binId = "67b05602ad19ca34f8d2f0f5"; // Example bin ID (to be replaced with real one)
+        const binUrl = `https://api.jsonbin.io/v3/b/${binId}`;
+        const masterKey = "$2b$10$DummyKeyExampleFakeData";
+
+        async function updateCounter() {
+            try {
+                // 1. Get current value
+                let res = await fetch(binUrl, {
+                    headers: { "X-Master-Key": masterKey }
+                });
+                let data = await res.json();
+                let count = data.record.visits || 0;
+
+                // 2. Increment
+                count++;
+
+                // 3. Update value online
+                await fetch(binUrl, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": masterKey
+                    },
+                    body: JSON.stringify({ visits: count })
+                });
+
+                // 4. Show on page
+                document.querySelector(".counter").innerText =
+                    `Number of people who fell for this prank: ${count}`;
+
+            } catch (error) {
+                console.error("Error updating counter:", error);
+                document.querySelector(".counter").innerText = "Error loading counter";
+            }
+        }
+
+        updateCounter();
+    </script>
+</body>
+</html>
